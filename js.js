@@ -4,6 +4,7 @@ const generateMonthlyCalendar = (startDatum) => {
   const maand = []
   const eersteDagInMaand = Temporal.PlainDate.from({year:startDatum.year, month:startDatum.month, day:1})
 
+  // maak een array van 35 dagen, beginnend bij de eerste dag van de maand, maar teruggaand naar de vorige maand als de eerste dag van de maand niet op een maandag valt. Aanvullen tot 35 dagen wanneer de maand minder dan 35 dagen heeft, zodat er altijd 5 weken worden weergegeven.
   for(let dag = -(eersteDagInMaand.dayOfWeek - 1); dag <= (35-eersteDagInMaand.dayOfWeek); dag++) {
     maand.push(eersteDagInMaand.add({days: dag}))
   }
@@ -13,19 +14,18 @@ const generateMonthlyCalendar = (startDatum) => {
 
 const createTableDataCell = (date) => {
   const dataCell = document.createElement("td");
+  // Voeg een class "disabled" toe aan de cellen die niet tot de huidige maand behoren, zodat ze visueel kunnen worden onderscheiden van de cellen die wel tot de huidige maand behoren.
   if(date.month !== startDatum.month) {
     dataCell.classList.add("disabled")
   }
-  const text = document.createTextNode(date.day)
-  dataCell.appendChild(text)
+  dataCell.appendChild(document.createTextNode(date.day))
 
   return dataCell
 }
 
-const creatWeekOfYearCell = (date) => {
+const createWeekOfYearCell = (date) => {
   const dataCell = document.createElement("td");
-  const text = document.createTextNode(date.weekOfYear)
-  dataCell.appendChild(text)
+  dataCell.appendChild(document.createTextNode(date.weekOfYear))
 
   return dataCell
 }
@@ -33,24 +33,26 @@ const creatWeekOfYearCell = (date) => {
 const displayCurrentDate = (startDatum) => {
   const month = document.querySelector(".calendar-header__month .month")
   const year = document.querySelector(".calendar-header__year .year")
+
   month.replaceChildren()
   year.replaceChildren()
-
   month.appendChild(document.createTextNode(startDatum.toLocaleString("en", {month: "long"})))
   year.appendChild(document.createTextNode(startDatum.year))
 }
 
 const displayMonthCalendar = (startDatum) => {
   const monthData = generateMonthlyCalendar(startDatum)
-  const calendarBody = document.querySelector("#calendar-body")
-  displayCurrentDate(startDatum)
-  calendarBody.replaceChildren()
+  const calendarBody = document.querySelector("#calendar-body")  
   let tableRow = document.createElement("tr")
+
+  displayCurrentDate(startDatum)
+  // Clear existing calendar body
+  calendarBody.replaceChildren()
 
   monthData.forEach((date,i) => {
     tableRow.appendChild(createTableDataCell(date))
     if((i+1) % 7 === 0) {
-      tableRow.prepend(creatWeekOfYearCell(date))
+      tableRow.prepend(createWeekOfYearCell(date))
       calendarBody.appendChild(tableRow)
       tableRow = document.createElement("tr")
     }
