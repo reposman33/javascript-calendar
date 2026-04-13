@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="styles.css">
+    <title>Calendar</title>
+</head>
+<body>
+    <div class="container">
+        <div class="calendar">
+            <div class="calendar-header">
+                <div class="calendar-header__year">
+                    <span class="year"></span>
+                    <div>
+                        <span class="material-symbols-rounded" id="decrease-year">chevron_left</span>
+                        <span class="material-symbols-rounded" id="increase-year">chevron_right</span>
+                    </div>
+                </div>
+                <div class="calendar-header__month">
+                    <span class="month"></span>
+                    <div>
+                        <span class="material-symbols-rounded" id="decrease-month">chevron_left</span>
+                        <span class="material-symbols-rounded" id="increase-month">chevron_right</span>
+                    </div>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <td title="Weeknummer">#</td>
+                        <td>Mon</td>
+                        <td>Tue</td>
+                        <td>Wed</td>
+                        <td>Thu</td>
+                        <td>Fri</td>
+                        <td>Sat</td>
+                        <td>Sun</td>
+                    </tr>
+                </thead>
+                <tbody class="calendar-body" id="calendar-body">
+                    <!-- Calendar days will be populated by JavaScript -->
+                </tbody>
+            </table>
+            <div class="calendar-footer">
+                (c) 2026 Marc Bakker
+            </div>
+        </div>
+    </div>
+    <script src="./js.js"></script>
+
+</body>
+</html>

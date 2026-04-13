@@ -1,0 +1,175 @@
+:root {
+    --table-cell-background-color: #232224;
+    --table-cell-background-color-highlight: color-mix(in srgb, #232224, white 60%);
+    --table-header-background-color: #2d4c4c;
+    --container-background-color: #d8dfe6;
+    --calendar-background-color: black;
+    --calendar-header-background-color: color-mix(in srgb, black, white 40%);
+    --calendar-text-color : white;
+    --calendar-cell-text-color-light: color-mix(in srgb, white, black 60%);
+}
+
+.material-symbols-rounded {
+    /* font-size: 0.9rem; */
+    margin: 2px 2px;
+}
+
+.container {
+    display: flex;
+    background-color: var(--container-background-color);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 0.9rem;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100%;
+    
+    & .calendar {
+        display:flex;
+        flex-direction: column;
+        justify-content: stretch;
+        background-color: var(--calendar-background-color);
+        border-radius: 5px;
+        width: 350px;
+        height: 350px;
+        
+        & .calendar-header {
+            background-color: var(--table-header-background-color);
+            border-top-left-radius: 5px;
+            border-top-right-radius: 5px;
+            color: var(--calendar-text-color);
+            display: flex;
+            flex-direction: column;
+            flex-basis: calc(15%);
+            align-items: center;
+            justify-content: center;
+
+            & .calendar-header__year,.calendar-header__month {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+                margin: 5px;
+                width: 100%;
+
+                & .year {
+                    margin: 0 10px;
+                }
+                & .month {
+                    margin: 0 10px;
+                }
+
+                &.calendar-header__month {
+                    margin-top: 0;
+                }
+
+                & .material-symbols-rounded {
+                    border-radius: 100%;
+                    background-color: gray;
+                    margin: 0;
+
+                    &:hover {
+                        cursor: pointer;
+                        background-color: lightgray;
+                    }
+                }
+            }
+
+        }
+        & table {
+            color: var(--calendar-text-color);
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            
+            & thead {
+                width: 100%;
+                display: flex;
+                flex-basis: calc(10%);
+                justify-content: center;
+                align-items: center;
+                background-color: var(--calendar-header-background-color);
+
+                & tr {
+                    width: 100%;
+                    display: flex;
+                    justify-content: space-around;
+
+                }
+            }
+
+            & tbody {
+                background-color: var(--calendar-background-color);
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                align-items: center;
+                justify-content: space-around;
+
+                & tr {
+                    width: 100%;
+                    display: flex;
+                    justify-content: space-around;
+                    margin-top: 5px;
+
+                    & td {
+                        background-color: var(--calendar-background-color);
+                        width: 30px;
+                        height: 30px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        border-radius: 100%;
+
+                        &:hover {
+                            cursor: pointer;
+                            background-color: var(--table-cell-background-color-highlight);
+                        }
+
+                        &.disabled {
+                            color: var(--calendar-cell-text-color-light);
+
+                            &:hover {
+                                cursor: default;
+                                background-color: var(--calendar-background-color);
+                            }
+                        }
+
+                        /* week nummer cell */
+                        &:first-of-type {
+                            margin: 0;
+                            border: none;
+                            color: red;
+                            font-size: 0.7rem;;
+
+                            &:hover {
+                                cursor: default;
+                                background-color: var(--calendar-background-color);
+                            }
+                        }
+                    }
+
+
+                }
+
+            }
+        }
+
+        & .calendar-footer {
+            background-color: var(--table-header-background-color);
+            border-bottom-left-radius: 5px;
+            border-bottom-right-radius: 5px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            flex-basis: calc(5%);
+            align-items: flex-end;
+            padding-right: 10px;
+            justify-content: center;
+            font-size: 0.6rem;;
+        }
+    }
+}
