@@ -14,10 +14,15 @@ const generateMonthlyCalendar = (startDatum) => {
 
 const createTableDataCell = (date) => {
   const dataCell = document.createElement("td");
-  // Voeg een class "disabled" toe aan de cellen die niet tot de huidige maand behoren, zodat ze visueel kunnen worden onderscheiden van de cellen die wel tot de huidige maand behoren.
+  // Voeg een class "disabled" toe aan de cellen die niet tot de huidige maand behoren,
+  // zodat ze visueel kunnen worden onderscheiden van de cellen die wel tot de huidige maand behoren.
   if(date.month !== startDatum.month) {
     dataCell.classList.add("disabled")
   }
+  if(date.equals(Temporal.Now.plainDateISO())) {
+    dataCell.classList.add("current-date")
+  }
+  
   dataCell.appendChild(document.createTextNode(date.day))
 
   return dataCell

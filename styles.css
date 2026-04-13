@@ -138,6 +138,16 @@
                             }
                         }
 
+                        &.current-date {
+                            background-color: var(--table-cell-background-color-highlight);
+                            color: white;
+
+                            &:hover {
+                                cursor: pointer;
+                                background-color: var(--table-cell-background-color-highlight);
+                            }
+                        }
+
                         /* week nummer cell */
                         &:first-of-type {
                             margin: 0;
