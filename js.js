@@ -1,4 +1,8 @@
-var startDatum
+let startDatum
+let today
+let calendarBody
+let monthElement
+let yearElement
 
 const generateMonthlyCalendar = (startDatum) => {
   const maand = []
@@ -19,7 +23,7 @@ const createTableDataCell = (date) => {
   if(date.month !== startDatum.month) {
     dataCell.classList.add("disabled")
   }
-  if(date.equals(Temporal.Now.plainDateISO())) {
+  if(date.equals(today)) {
     dataCell.classList.add("current-date")
   }
   
@@ -36,19 +40,16 @@ const createWeekOfYearCell = (date) => {
 }
 
 const displayCurrentDate = (startDatum) => {
-  const month = document.querySelector(".calendar-header__month .month")
-  const year = document.querySelector(".calendar-header__year .year")
-
-  month.replaceChildren()
-  year.replaceChildren()
-  month.appendChild(document.createTextNode(startDatum.toLocaleString("en", {month: "long"})))
-  year.appendChild(document.createTextNode(startDatum.year))
+  monthElement.replaceChildren()
+  yearElement.replaceChildren()
+  monthElement.appendChild(document.createTextNode(startDatum.toLocaleString("en", {month: "long"})))
+  yearElement.appendChild(document.createTextNode(startDatum.year))
 }
 
 const displayMonthCalendar = (startDatum) => {
   const monthData = generateMonthlyCalendar(startDatum)
-  const calendarBody = document.querySelector("#calendar-body")  
   let tableRow = document.createElement("tr")
+  const fragment = document.createDocumentFragment()
 
   displayCurrentDate(startDatum)
   // Clear existing calendar body
@@ -58,14 +59,20 @@ const displayMonthCalendar = (startDatum) => {
     tableRow.appendChild(createTableDataCell(date))
     if((i+1) % 7 === 0) {
       tableRow.prepend(createWeekOfYearCell(date))
-      calendarBody.appendChild(tableRow)
+      fragment.appendChild(tableRow)
       tableRow = document.createElement("tr")
     }
   })
+
+  calendarBody.appendChild(fragment)
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   startDatum = Temporal.Now.plainDateISO()
+  today = startDatum
+  calendarBody = document.querySelector("#calendar-body")
+  monthElement = document.querySelector(".calendar-header__month .month")
+  yearElement = document.querySelector(".calendar-header__year .year")
   displayMonthCalendar(startDatum)
 })
 document.querySelector("#decrease-year").addEventListener("click", () => {
