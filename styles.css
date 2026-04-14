@@ -92,6 +92,11 @@
                 align-items: center;
                 background-color: var(--calendar-header-background-color);
 
+                & th {
+                    font-weight: normal;
+                    text-align: center;
+                }
+
                 & tr {
                     width: 100%;
                     display: flex;
