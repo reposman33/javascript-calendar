@@ -47,21 +47,15 @@
             flex-basis: 15%;
             align-items: center;
             justify-content: center;
+            padding: 0 1rem;
 
             & .calendar-header__year,
             & .calendar-header__month {
                 display: flex;
                 flex-direction: row;
-                justify-content: space-around;
+                justify-content: space-between;
                 margin: var(--calendar-spacing-sm);
                 width: 100%;
-
-                & .year {
-                    margin: 0 var(--calendar-spacing-md);
-                }
-                & .month {
-                    margin: 0 var(--calendar-spacing-md);
-                }
 
                 &.calendar-header__month {
                     margin-top: 0;
