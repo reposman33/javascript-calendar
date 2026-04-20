@@ -1,0 +1,160 @@
+:root {
+	--table-header-background-color: #2d4c4c;
+	--container-background-color: #d8dfe6;
+	--card-background-color: #000000;
+	--card-secondary-background-color: color-mix(in srgb, #000000, white 30%);
+	--card-text-color: #ffffff;
+	--card-muted-text-color: color-mix(in srgb, white, black 35%);
+	--card-radius: 5px;
+	--spacing-sm: 6px;
+	--spacing-md: 10px;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background-color: var(--container-background-color);
+	font-family: Verdana, Geneva, Tahoma, sans-serif;
+	font-weight: 400;
+	color: var(--card-text-color);
+}
+
+.container {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+	box-sizing: border-box;
+
+	& .appointment-card {
+		width: min(350px, 100%);
+		background-color: var(--card-background-color);
+		border-radius: var(--card-radius);
+		overflow: hidden;
+	}
+
+	& .appointment-card form,
+	& .appointment-card .feedback {
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
+
+	& .appointment-card form {
+		padding-top: 1rem;
+		box-sizing: border-box;
+	}
+
+	& h1 {
+		margin: 0;
+		color: var(--card-text-color);
+		background-color: var(--table-header-background-color);
+		padding: 0.4rem 1rem;
+		font-size: 1rem;
+		font-weight: 400;
+		text-align: center;
+	}
+
+	& form {
+		display: grid;
+		gap: var(--spacing-md);
+	}
+
+	& label {
+		display: grid;
+		gap: 0.4rem;
+		color: var(--card-text-color);
+		font-size: 0.85rem;
+		font-weight: 400;
+	}
+
+	& input,
+	select,
+	textarea {
+		font: inherit;
+		font-size: 0.85rem;
+		padding: 0.55rem 0.65rem;
+		border: 1px solid var(--card-secondary-background-color);
+		border-radius: var(--card-radius);
+		background-color: var(--card-secondary-background-color);
+		color: var(--card-text-color);
+	}
+
+	& input:focus,
+	select:focus,
+	textarea:focus {
+		outline: 1px solid #8fb1b1;
+		outline-offset: 1px;
+	}
+
+	& textarea {
+		min-height: 50px;
+		resize: vertical;
+	}
+
+	& .date-time-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--spacing-sm);
+	}
+
+	& .time-picker-row {
+		display: flex;
+		gap: var(--spacing-sm);
+	}
+
+	& .time-picker-row select {
+		flex: 1;
+	}
+
+	& .time-separator {
+		align-self: center;
+		font-weight: 400;
+		color: var(--card-muted-text-color);
+	}
+
+	& .important-row {
+		display: flex;
+		align-items: center;
+		gap: var(--spacing-sm);
+		color: var(--card-text-color);
+	}
+
+	& .important-row input {
+		width: 16px;
+		height: 16px;
+		margin: 0;
+	}
+
+	& .buttons-row {
+		display: flex;
+		gap: var(--spacing-sm);
+		justify-content: space-between;
+
+		& button {
+			border: 0;
+			border-radius: var(--card-radius);
+			padding: 0.65rem 0.85rem;
+			font: inherit;
+			font-size: 0.85rem;
+			font-weight: 400;
+			color: var(--card-text-color);
+			background-color: var(--table-header-background-color);
+			cursor: pointer;
+		}
+
+		&:hover {
+			background-color: color-mix(
+				in srgb,
+				var(--table-header-background-color),
+				white 18%
+			);
+		}
+	}
+
+	.feedback {
+		margin: 0.9rem 0 1rem;
+		color: var(--card-muted-text-color);
+		font-size: 0.8rem;
+	}
+}

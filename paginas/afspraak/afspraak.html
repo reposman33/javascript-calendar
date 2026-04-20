@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Nieuwe afspraak</title>
+		<link rel="stylesheet" href="./afspraak.css" />
+	</head>
+	<body>
+		<main class="container">
+			<section class="appointment-card">
+				<h1>Nieuwe afspraak</h1>
+				<form id="afspraak-form">
+					<label for="titel">
+						Afspraak titel
+						<input
+							id="titel"
+							name="titel"
+							type="text"
+							placeholder="Bijv. Tandartscontrole"
+							required />
+					</label>
+
+					<div class="date-time-row">
+						<label for="datum">
+							Afspraak datum
+							<input id="datum" name="datum" type="date" required />
+						</label>
+
+						<label for="tijd-uur">
+							Afspraak tijd
+							<div class="time-picker-row">
+								<input type="number" id="tijdUur" min="00" max="23" step="1" />
+								<span class="time-separator">:</span>
+								<input
+									type="number"
+									id="tijdMinuut"
+									min="00"
+									max="59"
+									step="1" />
+							</div>
+						</label>
+					</div>
+
+					<label for="omschrijving">
+						Afspraak omschrijving
+						<textarea
+							id="omschrijving"
+							name="omschrijving"
+							placeholder="Extra informatie over de afspraak"></textarea>
+					</label>
+
+					<label class="important-row" for="belangrijk">
+						<input id="belangrijk" name="belangrijk" type="checkbox" />
+						Deze afspraak is belangrijk
+					</label>
+
+					<div class="buttons-row">
+						<button id="kalender-button" type="button">Kalender</button>
+						<button type="submit">Afspraak opslaan</button>
+					</div>
+				</form>
+				<p id="feedback" class="feedback" aria-live="polite"></p>
+			</section>
+		</main>
+		<script src="./afspraak.js"></script>
+	</body>
+</html>
